@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="sorrento">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISMA 시안 3번 기반 5가지 변형 — 4 Color Themes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       COLOR THEMES (Extracted directly from user's 4 reference images)
+       ========================================================================= */
+    :root,
+    [data-theme="sorrento"] {
+      --theme-label: "Sorrento";
+      --c0: #FFF8D6;
+      --c25: #FFE15C;
+      --c50: #9ED9F5;
+      --c75: #3A9BDC;
+      --c100: #0D4C92;
+
+      --left-bg: #FFFBE8;
+      --left-surface: #FFFFFF;
+      --left-ink: #0D4C92;
+      --left-muted: #386EA8;
+      --left-line: rgba(13, 76, 146, 0.18);
+      --left-line-strong: #0D4C92;
+
+      --right-bg: #0D4C92;
+      --right-bg-2: #1A62AE;
+      --right-ink: #FFF8D6;
+      --right-ink-bright: #FFFFFF;
+      --right-muted: #9ED9F5;
+      --right-accent: #FFE15C;
+      --right-line: rgba(158, 217, 245, 0.24);
+
+      --btn-bg: #0D4C92;
+      --btn-ink: #FFF8D6;
+      --grad-v: linear-gradient(180deg, #FFF8D6 0%, #FFE15C 24%, #9ED9F5 54%, #3A9BDC 78%, #0D4C92 100%);
+      --grad-poster: linear-gradient(180deg, #3A9BDC 0%, #0D4C92 100%);
+    }
+
+    [data-theme="lemon"] {
+      --theme-label: "Lemon Sorbet";
+      --c0: #FFFDE6;
+      --c25: #FFF3A8;
+      --c50: #FFE073;
+      --c75: #FFC6A0;
+      --c100: #F6A5C0;
+
+      --left-bg: #FFFDE6;
+      --left-surface: #FFFFFF;
+      --left-ink: #3B231E;
+      --left-muted: #7C5549;
+      --left-line: rgba(59, 35, 30, 0.16);
+      --left-line-strong: #3B231E;
+
+      --right-bg: #F6A5C0;
+      --right-bg-2: #FFC6A0;
+      --right-ink: #3B231E;
+      --right-ink-bright: #261410;
+      --right-muted: #6E3B4A;
+      --right-accent: #FFF3A8;
+      --right-line: rgba(59, 35, 30, 0.18);
+
+      --btn-bg: #3B231E;
+      --btn-ink: #FFFDE6;
+      --grad-v: linear-gradient(180deg, #FFFDE6 0%, #FFF3A8 25%, #FFE073 50%, #FFC6A0 75%, #F6A5C0 100%);
+      --grad-poster: linear-gradient(180deg, #FFE073 0%, #FFC6A0 50%, #F6A5C0 100%);
+    }
+
+    [data-theme="firstlight"] {
+      --theme-label: "First Light";
+      --c0: #FFD3A5;
+      --c25: #F2A7A0;
+      --c50: #A58CB8;
+      --c75: #6A72A8;
+      --c100: #4B5E9C;
+
+      --left-bg: #FFF6EE;
+      --left-surface: #FFFFFF;
+      --left-ink: #2C3866;
+      --left-muted: #6C668A;
+      --left-line: rgba(75, 94, 156, 0.18);
+      --left-line-strong: #4B5E9C;
+
+      --right-bg: #4B5E9C;
+      --right-bg-2: #756CA3;
+      --right-ink: #FFE6CC;
+      --right-ink-bright: #FFFFFF;
+      --right-muted: #F2B9B3;
+      --right-accent: #FFD3A5;
+      --right-line: rgba(255, 211, 165, 0.24);
+
+      --btn-bg: #4B5E9C;
+      --btn-ink: #FFF6EE;
+      --grad-v: linear-gradient(180deg, #4B5E9C 0%, #A58CB8 34%, #F2A7A0 68%, #FFD3A5 100%);
+      --grad-poster: linear-gradient(180deg, #4B5E9C 0%, #A58CB8 52%, #F2A7A0 100%);
+    }
+
+    [data-theme="teal"] {
+      --theme-label: "Teal Twilight";
+      --c0: #E6F0ED;
+      --c25: #B2D0C9;
+      --c50: #72A69D;
+      --c75: #3D7774;
+      --c100: #234B50;
+
+      --left-bg: #E6F0ED;
+      --left-surface: #F7FBFA;
+      --left-ink: #234B50;
+      --left-muted: #3D7774;
+      --left-line: rgba(35, 75, 80, 0.16);
+      --left-line-strong: #234B50;
+
+      --right-bg: #234B50;
+      --right-bg-2: #3D7774;
+      --right-ink: #E6F0ED;
+      --right-ink-bright: #FFFFFF;
+      --right-muted: #B2D0C9;
+      --right-accent: #72A69D;
+      --right-line: rgba(178, 208, 201, 0.2);
+
+      --btn-bg: #234B50;
+      --btn-ink: #E6F0ED;
+      --grad-v: linear-gradient(180deg, #E6F0ED 0%, #B2D0C9 26%, #72A69D 54%, #3D7774 78%, #234B50 100%);
+      --grad-poster: linear-gradient(180deg, #3D7774 0%, #234B50 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #F2F3F5;
+      color: #1A2226;
+      font-family: "Albert Sans", "IBM Plex Sans KR", "Noto Sans KR", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+
+    .mono {
+      font-family: "DM Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-base {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-base:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* ---------- Sticky Theme & Navigation Bar ---------- */
+    .doc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #DFE3E8;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-bar-title h1 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .doc-bar-title p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: #5C6770;
+    }
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 99px;
+      border: 1.5px solid #D5DBE0;
+      background: #FFFFFF;
+      color: #1F2933;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 120ms ease, background-color 120ms ease, transform 120ms ease;
+    }
+    .theme-btn:hover { border-color: #6B7785; }
+    .theme-btn.active {
+      border-color: #1A2226;
+      background: #1A2226;
+      color: #FFFFFF;
+    }
+    .theme-dots {
+      display: inline-flex;
+      gap: 2px;
+    }
+    .theme-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .jump-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .jump-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #323F4B;
+      background: #EEF1F4;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .jump-nav a:hover { background: #DDE3E8; }
+
+    /* ---------- Main Container ---------- */
+    .doc-main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 32px 24px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .var-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-margin-top: 84px;
+    }
+    .var-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .var-head .kicker {
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      color: #52606D;
+    }
+    .var-head h2 {
+      margin: 2px 0 4px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .var-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #52606D;
+      max-width: 78ch;
+    }
+    .var-badge {
+      font-size: 12px;
+      font-weight: 600;
+      background: #FFFFFF;
+      border: 1px solid #D5DBE0;
+      padding: 5px 12px;
+      border-radius: 99px;
+      color: #323F4B;
+    }
+
+    /* Shared Desktop Non-scrolling Frame */
+    .frame {
+      width: 100%;
+      height: 640px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 56px -28px rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    /* Common Editorial Primitives */
+    .ed-underline {
+      width: 100%;
+      border: 0;
+      border-bottom: 1.5px solid var(--left-line-strong);
+      background: transparent;
+      padding: 9px 0;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--left-ink);
+      font-family: inherit;
+    }
+    .ed-box-input {
+      width: 100%;
+      border: 1px solid var(--left-line-strong);
+      background: var(--left-surface);
+      padding: 10px 12px;
+      border-radius: 2px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--left-ink);
+      font-family: inherit;
+    }
+    .ed-choice-row {
+      display: flex;
+      gap: 10px;
+    }
+    .ed-choice {
+      flex: 1;
+      padding: 11px 12px;
+      border: 1px solid var(--left-line);
+      border-radius: 2px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--left-muted);
+      background: transparent;
+    }
+    .ed-choice.on {
+      background: var(--btn-bg);
+      border-color: var(--btn-bg);
+      color: var(--btn-ink);
+    }
+    .ed-btn-prev {
+      border: 0;
+      background: transparent;
+      color: var(--left-muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 4px;
+    }
+    .ed-btn-next {
+      border: 0;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 28px;
+      border-radius: 2px;
+    }
+    .ed-kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--right-line);
+      font-size: 13.5px;
+    }
+    .ed-kv span { color: var(--right-muted); }
+    .ed-kv strong { font-family: "DM Mono", monospace; color: var(--right-ink-bright); font-size: 15px; }
+
+    /* =========================================================================
+       3-A: CLASSIC EDITORIAL (58:42, Left Giant Step + Right Vertical Rail & Receipt)
+       ========================================================================= */
+    .v1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+      background: var(--left-bg);
+      color: var(--left-ink);
+    }
+    .v1-left {
+      display: grid;
+      grid-template-rows: 58px minmax(0, 1fr) 74px;
+      padding: 0 44px;
+      background: var(--left-bg);
+    }
+    .v1-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--left-line);
+      font-size: 13px;
+    }
+    .v1-links { display: flex; gap: 18px; color: var(--left-muted); }
+    .v1-links .on { color: var(--left-ink); font-weight: 700; border-bottom: 2px solid var(--left-ink); padding-bottom: 2px; }
+    .v1-body {
+      padding: 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      overflow-y: auto;
+    }
+    .v1-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--left-line);
+    }
+    .v1-right {
+      background: var(--right-bg);
+      color: var(--right-ink);
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+    }
+    .v1-vert {
+      border-right: 1px solid var(--right-line);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 28px;
+    }
+    .v1-vert span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--right-accent);
+    }
+    .v1-sheet {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* =========================================================================
+       3-B: TOP-INDEX GRID (Clickable 4-Step Index + Boxed Form + 2x2 KPI + Outer Rail)
+       ========================================================================= */
+    .v2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+      background: var(--left-bg);
+      color: var(--left-ink);
+    }
+    .v2-left {
+      display: grid;
+      grid-template-rows: 56px 46px minmax(0, 1fr) 72px;
+      padding: 0 40px;
+      background: var(--left-bg);
+    }
+    .v2-index-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--left-line);
+    }
+    .v2-idx-btn {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--left-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 4px;
+    }
+    .v2-idx-btn.on {
+      color: var(--left-ink);
+      border-bottom-color: var(--left-ink);
+    }
+    .v2-right {
+      background: var(--right-bg);
+      color: var(--right-ink);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px;
+    }
+    .v2-sheet {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .v2-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--right-line);
+      border-left: 1px solid var(--right-line);
+    }
+    .v2-kpi-cell {
+      padding: 16px;
+      border-right: 1px solid var(--right-line);
+      border-bottom: 1px solid var(--right-line);
+    }
+    .v2-kpi-cell span { display: block; font-size: 11.5px; color: var(--right-muted); margin-bottom: 4px; }
+    .v2-kpi-cell strong { font-size: 22px; color: var(--right-ink-bright); }
+    .v2-vert {
+      border-left: 1px solid var(--right-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v2-vert span {
+      writing-mode: vertical-rl;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--right-accent);
+    }
+
+    /* =========================================================================
+       3-C: GRADIENT SPINE (Row-based 2-col Form + Center Gradient Spine + Deep Right)
+       ========================================================================= */
+    .v3 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) 44px minmax(300px, 0.88fr);
+      background: var(--left-bg);
+      color: var(--left-ink);
+    }
+    .v3-left {
+      display: grid;
+      grid-template-rows: 58px minmax(0, 1fr) 72px;
+      padding: 0 40px;
+    }
+    .v3-row-field {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--left-line);
+    }
+    .v3-row-field:first-child { border-top: 1px solid var(--left-line); }
+    .v3-row-label { font-size: 13px; font-weight: 600; color: var(--left-muted); }
+    .v3-spine {
+      background: var(--grad-v);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 24px;
+    }
+    .v3-spine span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--right-ink-bright);
+    }
+    .v3-right {
+      background: var(--right-bg);
+      color: var(--right-ink);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* =========================================================================
+       3-D: SPLIT LEDGER (50:50 Balanced + Right Two-Tone Top/Bottom Split)
+       ========================================================================= */
+    .v4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--left-bg);
+      color: var(--left-ink);
+    }
+    .v4-left {
+      display: grid;
+      grid-template-rows: 58px minmax(0, 1fr) 74px;
+      padding: 0 42px;
+    }
+    .v4-right {
+      display: grid;
+      grid-template-rows: 54% 46%;
+      color: var(--right-ink);
+    }
+    .v4-right-top {
+      background: var(--right-bg);
+      padding: 30px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .v4-right-bot {
+      background: var(--right-bg-2);
+      padding: 24px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      border-top: 1px solid var(--right-line);
+    }
+    .v4-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--right-line);
+    }
+    .v4-trio span { display: block; font-size: 11.5px; color: var(--right-muted); }
+    .v4-trio strong { font-size: 22px; color: var(--right-ink-bright); }
+    .v4-fat-row {
+      display: grid;
+      grid-template-columns: 72px 1fr 38px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .v4-fat-track { height: 5px; background: rgba(255,255,255,0.18); }
+    .v4-fat-fill { height: 100%; background: var(--right-ink-bright); }
+    .v4-fat-fill.acc { background: var(--right-accent); }
+
+    /* =========================================================================
+       3-E: POSTER SPECIMEN (62:38 Wide Canvas + Reference-Poster-Ratio Right Card)
+       ========================================================================= */
+    .v5 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+      background: var(--left-bg);
+      color: var(--left-ink);
+    }
+    .v5-left {
+      display: grid;
+      grid-template-rows: 58px minmax(0, 1fr) 74px;
+      padding: 0 48px;
+    }
+    .v5-right {
+      background: var(--grad-poster);
+      color: var(--right-ink);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .v5-poster-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .v5-poster-pill {
+      padding: 3px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--right-ink);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .v5-poster-mid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .v5-poster-vert {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--right-ink-bright);
+      line-height: 1;
+    }
+    .v5-swatch-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .v5-swatch-row i {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    @media (max-width: 980px) {
+      .frame { height: auto; }
+      .v1, .v2, .v3, .v4, .v5 { grid-template-columns: 1fr; }
+      .v3-spine { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-bar">
+    <div class="doc-bar-title">
+      <h1>ISMA 3번(Editorial Vertical) 기반 5가지 변형 시안</h1>
+      <p>우측 테마 버튼 클릭 시 참조 이미지 3종(Sorrento, Lemon Sorbet, First Light) + Teal Twilight가 모든 시안에 즉시 적용됩니다.</p>
+    </div>
+
+    <div class="theme-switcher" id="themeSwitcher">
+      <button type="button" class="theme-btn active" data-set-theme="sorrento">
+        <span class="theme-dots"><i style="background:#FFF8D6"></i><i style="background:#9ED9F5"></i><i style="background:#0D4C92"></i></span>
+        테마 1 · Sorrento
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="lemon">
+        <span class="theme-dots"><i style="background:#FFFDE6"></i><i style="background:#FFE073"></i><i style="background:#F6A5C0"></i></span>
+        테마 2 · Lemon Sorbet
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="firstlight">
+        <span class="theme-dots"><i style="background:#4B5E9C"></i><i style="background:#F2A7A0"></i><i style="background:#FFD3A5"></i></span>
+        테마 3 · First Light
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="teal">
+        <span class="theme-dots"><i style="background:#E6F0ED"></i><i style="background:#72A69D"></i><i style="background:#234B50"></i></span>
+        기본 · Teal Twilight
+      </button>
+    </div>
+
+    <nav class="jump-nav">
+      <a href="#v1">3-A Classic</a>
+      <a href="#v2">3-B Top Index</a>
+      <a href="#v3">3-C Gradient Spine</a>
+      <a href="#v4">3-D Split Ledger</a>
+      <a href="#v5">3-E Poster Specimen</a>
+    </nav>
+  </header>
+
+  <main class="doc-main">
+    <!-- ==================== 3-A: CLASSIC EDITORIAL ==================== -->
+    <section class="var-section" id="v1" data-demo="1" data-step="0">
+      <div class="var-head">
+        <div>
+          <div class="kicker">VARIATION 3-A</div>
+          <h2>Classic Editorial — 3번 오리지널 고도화</h2>
+          <p>가장 호평받은 3번의 원형 구조입니다. 좌측 58% 대형 단계 숫자와 밑줄형 입력 폼, 우측 42% 세로 타이포 레일 + 단정한 1열 명세표로 극도의 여백미를 유지합니다.</p>
+        </div>
+        <span class="var-badge">58:42 · 밑줄형 폼 · 좌측 세로 레일</span>
+      </div>
+
+      <div class="frame v1">
+        <div class="v1-left">
+          <div class="v1-top">
+            <strong style="letter-spacing:0.06em;">ISMA ATELIER</strong>
+            <div class="v1-links"><span class="on">비누</span><span>화장품</span><span>오일 DB</span><span>레시피</span></div>
+          </div>
+          <div class="v1-body">
+            <div style="display:flex;align-items:baseline;gap:16px;">
+              <span class="mono" style="font-size:46px;line-height:1;color:var(--left-muted);opacity:.6;" data-role="giant">01</span>
+              <div>
+                <h3 style="margin:0;font-size:21px;" data-role="title"></h3>
+                <div style="font-size:12.5px;color:var(--left-muted);" data-role="counter">Step 1 of 4</div>
+              </div>
+            </div>
+            <div data-role="body" style="display:flex;flex-direction:column;gap:20px;"></div>
+          </div>
+          <div class="v1-foot">
+            <button type="button" class="btn-base ed-btn-prev" data-action="prev">&larr; 이전 단계</button>
+            <button type="button" class="btn-base ed-btn-next" data-action="next">다음 단계 &rarr;</button>
+          </div>
+        </div>
+
+        <div class="v1-right">
+          <div class="v1-vert"><span data-role="theme-name">Sorrento</span></div>
+          <div class="v1-sheet">
+            <div>
+              <div style="font-size:11.5px;color:var(--right-muted);letter-spacing:0.06em;margin-bottom:6px;">FORMULATION</div>
+              <div style="font-size:21px;font-weight:700;color:var(--right-ink-bright);margin-bottom:20px;">올리브 카스틸 고형비누</div>
+              <div class="ed-kv"><span>총 오일량</span><strong>525 g</strong></div>
+              <div class="ed-kv"><span>가성소다 (NaOH 100%)</span><strong>76 g</strong></div>
+              <div class="ed-kv"><span>정제수 (33%)</span><strong>165 g</strong></div>
+              <div class="ed-kv"><span>첨가물</span><strong>10 g</strong></div>
+              <div class="ed-kv"><span>예상 총 배치</span><strong>776 g</strong></div>
+            </div>
+            <div style="padding-top:16px;border-top:1px solid var(--right-line);display:flex;justify-content:space-between;font-size:12.5px;color:var(--right-muted);">
+              <span>포화 35% / 불포화 61%</span>
+              <span class="mono" style="color:var(--right-accent);">Oleic 52%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3-B: TOP-INDEX GRID ==================== -->
+    <section class="var-section" id="v2" data-demo="2" data-step="0">
+      <div class="var-head">
+        <div>
+          <div class="kicker">VARIATION 3-B</div>
+          <h2>Top-Index Grid — 상단 4단계 클릭 바 &amp; 2×2 격자 계기판</h2>
+          <p>3번의 정갈한 톤을 유지하면서 실무 속도를 높인 변형입니다. 좌측 상단에 클릭 가능한 4단계 인덱스 바를 두고, 우측은 2×2 격자 KPI와 바깥쪽 세로 레일로 마감했습니다.</p>
+        </div>
+        <span class="var-badge">상단 4단계 탭 · 박스형 입력 · 2×2 격자</span>
+      </div>
+
+      <div class="frame v2">
+        <div class="v2-left">
+          <div class="v1-top">
+            <strong style="letter-spacing:0.06em;">ISMA LAB</strong>
+            <div class="v1-links"><span class="on">비누</span><span>화장품</span><span>오일 DB</span><span>레시피</span></div>
+          </div>
+          <div class="v2-index-bar" data-role="index-bar"></div>
+          <div class="v1-body" style="padding:22px 0;gap:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <h3 style="margin:0;font-size:20px;" data-role="title"></h3>
+              <span class="mono" style="font-size:12.5px;color:var(--left-muted);" data-role="counter">01 / 04</span>
+            </div>
+            <div data-role="body" style="display:flex;flex-direction:column;gap:16px;"></div>
+          </div>
+          <div class="v1-foot">
+            <button type="button" class="btn-base ed-btn-prev" data-action="prev">&larr; 이전</button>
+            <button type="button" class="btn-base ed-btn-next" data-action="next">다음 &rarr;</button>
+          </div>
+        </div>
+
+        <div class="v2-right">
+          <div class="v2-sheet">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;">
+                <div>
+                  <div style="font-size:11.5px;color:var(--right-muted);">LIVE SPECIFICATION</div>
+                  <div style="font-size:20px;font-weight:700;color:var(--right-ink-bright);">올리브 카스틸</div>
+                </div>
+                <div class="mono" style="font-size:32px;font-weight:700;color:var(--right-accent);line-height:1;">525g</div>
+              </div>
+              <div class="v2-kpi-grid">
+                <div class="v2-kpi-cell"><span>NaOH (Lye)</span><strong class="mono">76g</strong></div>
+                <div class="v2-kpi-cell"><span>정제수 (33%)</span><strong class="mono">165g</strong></div>
+                <div class="v2-kpi-cell"><span>첨가물</span><strong class="mono">10g</strong></div>
+                <div class="v2-kpi-cell"><span>예상 총 배치</span><strong class="mono">776g</strong></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--right-muted);">
+                <span>지방산 밸런스</span><span class="mono">포화 35% · 불포화 61%</span>
+              </div>
+              <div class="v4-fat-row"><span>Lauric</span><div class="v4-fat-track"><div class="v4-fat-fill" style="width:14%"></div></div><span class="mono">14%</span></div>
+              <div class="v4-fat-row"><span>Palmitic</span><div class="v4-fat-track"><div class="v4-fat-fill" style="width:13%"></div></div><span class="mono">13%</span></div>
+              <div class="v4-fat-row"><span>Oleic</span><div class="v4-fat-track"><div class="v4-fat-fill acc" style="width:52%"></div></div><span class="mono">52%</span></div>
+            </div>
+          </div>
+          <div class="v2-vert"><span data-role="theme-name">Sorrento</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3-C: GRADIENT SPINE ==================== -->
+    <section class="var-section" id="v3" data-demo="3" data-step="0">
+      <div class="var-head">
+        <div>
+          <div class="kicker">VARIATION 3-C</div>
+          <h2>Gradient Spine — 중앙 그라데이션 책등 &amp; 2열 행(Row) 처방 폼</h2>
+          <p>좌측 입력과 우측 결과 사이에 참조 이미지의 수직 그라데이션을 '책등(Spine)'처럼 세웠습니다. 좌측은 라벨과 입력이 한 줄에 정렬되는 처방전 스타일의 2열 행 폼으로 극도로 정돈된 인상을 줍니다.</p>
+        </div>
+        <span class="var-badge">중앙 그라데이션 스파인 · 2열 행(Row) 폼</span>
+      </div>
+
+      <div class="frame v3">
+        <div class="v3-left">
+          <div class="v1-top">
+            <strong style="letter-spacing:0.06em;">ISMA FORMULA</strong>
+            <div class="v1-links"><span class="on">비누</span><span>화장품</span><span>오일 DB</span><span>레시피</span></div>
+          </div>
+          <div class="v1-body" style="padding:24px 0;gap:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <h3 style="margin:0;font-size:21px;" data-role="title"></h3>
+              <span class="mono" style="font-size:13px;color:var(--left-muted);" data-role="counter">01 / 04</span>
+            </div>
+            <div data-role="body"></div>
+          </div>
+          <div class="v1-foot">
+            <button type="button" class="btn-base ed-btn-prev" data-action="prev">&larr; 이전 단계</button>
+            <button type="button" class="btn-base ed-btn-next" data-action="next">다음 단계 &rarr;</button>
+          </div>
+        </div>
+
+        <div class="v3-spine"><span data-role="theme-name">Sorrento</span></div>
+
+        <div class="v3-right">
+          <div>
+            <div style="font-size:11.5px;color:var(--right-muted);margin-bottom:4px;">TOTAL OIL WEIGHT</div>
+            <div class="mono" style="font-size:40px;font-weight:700;color:var(--right-ink-bright);line-height:1;margin-bottom:22px;">525g</div>
+            <div class="ed-kv"><span>NaOH (100% / 100%)</span><strong>76 g</strong></div>
+            <div class="ed-kv"><span>정제수 (33%)</span><strong>165 g</strong></div>
+            <div class="ed-kv"><span>슈퍼팻 (호호바)</span><strong>25 g</strong></div>
+            <div class="ed-kv"><span>첨가물 (라벤더 EO)</span><strong>10 g</strong></div>
+            <div class="ed-kv"><span>예상 총 배치</span><strong style="color:var(--right-accent);">776 g</strong></div>
+          </div>
+          <div style="font-size:12px;color:var(--right-muted);display:flex;justify-content:space-between;border-top:1px solid var(--right-line);padding-top:14px;">
+            <span>포화 35%</span>
+            <span>불포화 61%</span>
+            <span class="mono">C18:1 52%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3-D: SPLIT LEDGER ==================== -->
+    <section class="var-section" id="v4" data-demo="4" data-step="0">
+      <div class="var-head">
+        <div>
+          <div class="kicker">VARIATION 3-D</div>
+          <h2>Split Ledger — 50:50 균형 분할 &amp; 우측 상·하 2톤 분석 패널</h2>
+          <p>정확한 50:50 분할로 안정감을 주고, 우측을 상단(핵심 계량 수치)과 하단(지방산 5종 상세 분석) 두 개의 톤 블록으로 나눠 정보 위계를 명확히 분리했습니다.</p>
+        </div>
+        <span class="var-badge">50:50 균형 · 우측 상·하 2톤 분할</span>
+      </div>
+
+      <div class="frame v4">
+        <div class="v4-left">
+          <div class="v1-top">
+            <strong style="letter-spacing:0.06em;">ISMA</strong>
+            <div class="v1-links"><span class="on">비누</span><span>화장품</span><span>오일 DB</span><span>레시피</span></div>
+          </div>
+          <div class="v1-body" style="padding:26px 0;gap:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <h3 style="margin:0;font-size:21px;" data-role="title"></h3>
+              <span class="mono" style="font-size:13px;color:var(--left-muted);" data-role="counter">01 / 04</span>
+            </div>
+            <div data-role="body" style="display:flex;flex-direction:column;gap:18px;"></div>
+          </div>
+          <div class="v1-foot">
+            <button type="button" class="btn-base ed-btn-prev" data-action="prev">&larr; 이전</button>
+            <button type="button" class="btn-base ed-btn-next" data-action="next">다음 &rarr;</button>
+          </div>
+        </div>
+
+        <div class="v4-right">
+          <div class="v4-right-top">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <div style="font-size:12px;color:var(--right-muted);">고형비누 (C.P.) · 가성소다</div>
+                <div style="font-size:22px;font-weight:700;color:var(--right-ink-bright);margin-top:4px;">올리브 카스틸 고형비누</div>
+              </div>
+              <span class="mono" style="font-size:12px;color:var(--right-accent);" data-role="theme-name">Sorrento</span>
+            </div>
+            <div class="v4-trio">
+              <div><span>총 오일량</span><strong class="mono">525g</strong></div>
+              <div><span>NaOH (Lye)</span><strong class="mono">76g</strong></div>
+              <div><span>정제수 (33%)</span><strong class="mono">165g</strong></div>
+            </div>
+          </div>
+
+          <div class="v4-right-bot">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;">
+              <span>지방산 조성 (Fatty Acids)</span>
+              <span class="mono" style="color:var(--right-accent);">포화 35% / 불포화 61%</span>
+            </div>
+            <div class="v4-fat-row"><span>Lauric</span><div class="v4-fat-track"><div class="v4-fat-fill" style="width:14%"></div></div><span class="mono">14%</span></div>
+            <div class="v4-fat-row"><span>Myristic</span><div class="v4-fat-track"><div class="v4-fat-fill" style="width:5%"></div></div><span class="mono">5%</span></div>
+            <div class="v4-fat-row"><span>Palmitic</span><div class="v4-fat-track"><div class="v4-fat-fill" style="width:13%"></div></div><span class="mono">13%</span></div>
+            <div class="v4-fat-row"><span>Oleic</span><div class="v4-fat-track"><div class="v4-fat-fill acc" style="width:52%"></div></div><span class="mono">52%</span></div>
+            <div class="v4-fat-row"><span>Linoleic</span><div class="v4-fat-track"><div class="v4-fat-fill acc" style="width:9%"></div></div><span class="mono">9%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3-E: POSTER SPECIMEN ==================== -->
+    <section class="var-section" id="v5" data-demo="5" data-step="0">
+      <div class="var-head">
+        <div>
+          <div class="kicker">VARIATION 3-E</div>
+          <h2>Poster Specimen — 62:38 넓은 입력 캔버스 &amp; 참조 포스터형 결과 카드</h2>
+          <p>업로드하신 참조 이미지의 포스터 비율과 조형미(상단 캡슐 배지, 대형 세로 타이포, 하단 명세 테이블, 5색 스와치)를 우측 실시간 결과 패널로 그대로 승화시킨 가장 감각적인 변형입니다.</p>
+        </div>
+        <span class="var-badge">62:38 · 참조 포스터 오마주 · 그라데이션 패널</span>
+      </div>
+
+      <div class="frame v5">
+        <div class="v5-left">
+          <div class="v1-top">
+            <strong style="letter-spacing:0.06em;">ISMA STUDIO</strong>
+            <div class="v1-links"><span class="on">비누</span><span>화장품</span><span>오일 DB</span><span>레시피</span></div>
+          </div>
+          <div class="v1-body" style="padding:28px 0;gap:22px;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;">
+              <h3 style="margin:0;font-size:22px;" data-role="title"></h3>
+              <span class="mono" style="font-size:13px;color:var(--left-muted);" data-role="counter">01 / 04</span>
+            </div>
+            <div data-role="body" style="display:flex;flex-direction:column;gap:20px;"></div>
+          </div>
+          <div class="v1-foot">
+            <button type="button" class="btn-base ed-btn-prev" data-action="prev">&larr; 이전 단계</button>
+            <button type="button" class="btn-base ed-btn-next" data-action="next">다음 단계 &rarr;</button>
+          </div>
+        </div>
+
+        <div class="v5-right">
+          <div class="v5-poster-top">
+            <span class="mono">01 / 04</span>
+            <span class="v5-poster-pill">C.P. SOAP</span>
+          </div>
+
+          <div class="v5-poster-mid">
+            <div class="v5-poster-vert" data-role="theme-name">Sorrento</div>
+            <div style="text-align:right;">
+              <div style="font-size:12px;color:var(--right-muted);">올리브 카스틸</div>
+              <div class="mono" style="font-size:42px;font-weight:700;color:var(--right-ink-bright);line-height:1;">525g</div>
+              <div style="font-size:12.5px;color:var(--right-accent);margin-top:4px;" class="mono">포화 35% · 불포화 61%</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:11.5px;color:var(--right-muted);border-bottom:1px solid var(--right-line);padding-bottom:8px;margin-bottom:6px;" class="mono">--formula-summary</div>
+            <div class="ed-kv" style="padding:7px 0;"><span>LYE (NaOH)</span><strong>76 g</strong></div>
+            <div class="ed-kv" style="padding:7px 0;"><span>WATER (33%)</span><strong>165 g</strong></div>
+            <div class="ed-kv" style="padding:7px 0;"><span>BATCH TOTAL</span><strong>776 g</strong></div>
+            <div class="v5-swatch-row">
+              <i style="background:var(--c0)"></i>
+              <i style="background:var(--c25)"></i>
+              <i style="background:var(--c50)"></i>
+              <i style="background:var(--c75)"></i>
+              <i style="background:var(--c100)"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const THEME_NAMES = {
+      sorrento: "Sorrento",
+      lemon: "Lemon Sorbet",
+      firstlight: "First Light",
+      teal: "Teal Twilight"
+    };
+
+    const STEP_NAMES = ["기본 설정", "베이스 오일", "슈퍼팻", "첨가물·메모"];
+
+    function buildStepMarkup(demoId, idx) {
+      const isBox = demoId === 2;
+      const isRow = demoId === 3;
+      const inpCls = isBox ? "ed-box-input" : "ed-underline";
+
+      if (idx === 0) {
+        if (isRow) {
+          return `
+            <div class="v3-row-field"><span class="v3-row-label">레시피 이름</span><input class="ed-underline" style="font-size:15.5px;border-bottom:0;padding:0;" value="올리브 카스틸 고형비누" readonly /></div>
+            <div class="v3-row-field"><span class="v3-row-label">비누 유형</span><div class="ed-choice-row"><div class="ed-choice on">고형 C.P.</div><div class="ed-choice">HP 투명</div><div class="ed-choice">연비누</div></div></div>
+            <div class="v3-row-field"><span class="v3-row-label">Lye 순도 / 카운트</span><div style="display:flex;gap:16px;" class="mono"><strong>100%</strong><span style="opacity:.4;">/</span><strong>100%</strong></div></div>
+            <div class="v3-row-field"><span class="v3-row-label">정제수 비율</span><strong class="mono">33%</strong></div>
+          `;
+        }
+        return `
+          <div>
+            <div style="font-size:12px;color:var(--left-muted);margin-bottom:6px;font-weight:600;">레시피 이름</div>
+            <input class="${inpCls}" value="올리브 카스틸 고형비누" readonly />
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--left-muted);margin-bottom:8px;font-weight:600;">비누 유형</div>
+            <div class="ed-choice-row"><div class="ed-choice on">고형비누 C.P.</div><div class="ed-choice">HP 투명비누</div><div class="ed-choice">연비누 Paste</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+            <div><div style="font-size:12px;color:var(--left-muted);margin-bottom:4px;">Lye 순도</div><input class="${inpCls} mono" value="100%" readonly /></div>
+            <div><div style="font-size:12px;color:var(--left-muted);margin-bottom:4px;">Lye 카운트</div><input class="${inpCls} mono" value="100%" readonly /></div>
+            <div><div style="font-size:12px;color:var(--left-muted);margin-bottom:4px;">정제수</div><input class="${inpCls} mono" value="33%" readonly /></div>
+          </div>
+        `;
+      }
+
+      if (idx === 1) {
+        const oils = [
+          ["올리브", "Olive · 60% · Lye 40g", "300 g"],
+          ["코코넛", "Coconut · 30% · Lye 29g", "150 g"],
+          ["팜", "Palm · 10% · Lye 7g", "50 g"]
+        ];
+        return oils
+          .map(
+            ([k, sub, w]) =>
+              `<div style="display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--left-line);">
+                <div><strong style="font-size:15px;">${k}</strong> <span style="font-size:12.5px;color:var(--left-muted);margin-left:6px;">${sub}</span></div>
+                <strong class="mono" style="font-size:16px;">${w}</strong>
+              </div>`
+          )
+          .join("");
+      }
+
+      if (idx === 2) {
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--left-line);">
+            <div><strong style="font-size:15px;">호호바 (Jojoba)</strong><div style="font-size:12.5px;color:var(--left-muted);margin-top:2px;">가성소다 계산 제외 · 지방산 조성 반영</div></div>
+            <strong class="mono" style="font-size:16px;">25 g</strong>
+          </div>`;
+      }
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--left-line);">
+          <strong style="font-size:15px;">라벤더 에센셜 오일</strong>
+          <strong class="mono" style="font-size:16px;">10 g</strong>
+        </div>
+        <div style="margin-top:8px;">
+          <div style="font-size:12px;color:var(--left-muted);margin-bottom:6px;font-weight:600;">작업 메모</div>
+          <input class="${inpCls}" value="42도 혼합, 라이트 트레이스 후 보온 24시간" readonly />
+        </div>`;
+    }
+
+    // Theme switching
+    function setTheme(themeKey) {
+      document.documentElement.setAttribute("data-theme", themeKey);
+      document.querySelectorAll("[data-set-theme]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.setTheme === themeKey);
+      });
+      document.querySelectorAll('[data-role="theme-name"]').forEach((el) => {
+        el.textContent = THEME_NAMES[themeKey] || themeKey;
+      });
+    }
+
+    document.getElementById("themeSwitcher").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-set-theme]");
+      if (btn) setTheme(btn.dataset.setTheme);
+    });
+
+    // Stepper per variation
+    document.querySelectorAll("[data-demo]").forEach((sec) => {
+      const demoId = Number(sec.dataset.demo);
+
+      const render = (idx) => {
+        sec.dataset.step = String(idx);
+        const title = sec.querySelector('[data-role="title"]');
+        const counter = sec.querySelector('[data-role="counter"]');
+        const giant = sec.querySelector('[data-role="giant"]');
+        const body = sec.querySelector('[data-role="body"]');
+        const indexBar = sec.querySelector('[data-role="index-bar"]');
+
+        if (title) title.textContent = STEP_NAMES[idx];
+        if (counter) counter.textContent = demoId === 1 ? `Step ${idx + 1} of 4` : `0${idx + 1} / 04`;
+        if (giant) giant.textContent = `0${idx + 1}`;
+        if (body) body.innerHTML = buildStepMarkup(demoId, idx);
+
+        if (indexBar) {
+          indexBar.innerHTML = STEP_NAMES.map(
+            (n, i) =>
+              `<button type="button" class="v2-idx-btn ${i === idx ? "on" : ""}" data-jump="${i}"><span class="mono">0${i + 1}</span><span>${n}</span></button>`
+          ).join("");
+        }
+
+        const prev = sec.querySelector('[data-action="prev"]');
+        const next = sec.querySelector('[data-action="next"]');
+        if (prev) prev.disabled = idx === 0;
+        if (next) next.textContent = idx === 3 ? "레시피 저장" : (demoId === 2 || demoId === 4 ? "다음 →" : "다음 단계 →");
+      };
+
+      sec.addEventListener("click", (e) => {
+        const jump = e.target.closest("[data-jump]");
+        if (jump) { render(Number(jump.dataset.jump)); return; }
+        const act = e.target.closest("[data-action]");
+        if (!act) return;
+        const cur = Number(sec.dataset.step);
+        if (act.dataset.action === "prev" && cur > 0) render(cur - 1);
+        if (act.dataset.action === "next") render(cur < 3 ? cur + 1 : 0);
+      });
+
+      render(0);
+    });
+
+    setTheme("sorrento");
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.44rem;
+  --text-2xl: 1.728rem;
+  --text-3xl: 2.5rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+
+  --z-base: 1;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  --font-display: "Albert Sans", "IBM Plex Sans KR", "Noto Sans KR", ui-sans-serif, sans-serif;
+  --font-body: "IBM Plex Sans KR", "Noto Sans KR", ui-sans-serif, sans-serif;
+  --font-outlier: "DM Mono", ui-monospace, monospace;
+
+  --radius-card: 2px;
+  --radius-input: 2px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --rule-bar: 2px;
+  --tracking-display: -0.02em;
+  --display-weight: 700;
+
+  /* ==================== Theme 1: Sorrento (Soap) ==================== */
+  --c0: #FFF8D6;
+  --c25: #FFE15C;
+  --c50: #9ED9F5;
+  --c75: #3A9BDC;
+  --c100: #0D4C92;
+
+  --color-paper: #FFFBE8;
+  --color-paper-2: #FFF4C7;
+  --color-surface: #FFFDF7;
+  --color-ink: #0D4C92;
+  --color-ink-2: #1E5693;
+  --color-muted: #2B5B8E;
+  --color-rule: #D4DFEA;
+  --color-rule-strong: #0D4C92;
+
+  /* Full right-panel gradient: upper 52% yellow->sky for crisp dark navy 3-A rows, lower 48% azure->navy for bright 50:50 graph */
+  --grad-right: linear-gradient(180deg, #FFE15C 0%, #E7EDB2 18%, #9ED9F5 48%, #3A9BDC 72%, #0D4C92 100%);
+  --right-top-ink: #0D4C92;
+  --right-top-muted: #1E5693;
+  --right-top-line: rgba(13, 76, 146, 0.2);
+  --right-bot-ink: #FFF8D6;
+  --right-bot-bright: #FDFEFF;
+  --right-bot-muted: #CBE9FA;
+  --right-bot-accent: #FFE15C;
+  --right-bot-line: rgba(255, 248, 214, 0.28);
+  --right-bot-track: rgba(255, 248, 214, 0.22);
+
+  --color-accent: #0D4C92;
+  --color-accent-2: #083970;
+  --color-accent-ink: #FFF8D6;
+  --color-focus: #3A9BDC;
+  --color-error: #B43232;
+  --color-error-soft: #FCECEC;
+  --color-scrim: #09264788;
+}
+
+/* ==================== Theme 2: Lemon Sorbet (Cosmetic) ==================== */
+[data-theme="lemon"] {
+  --c0: #FFFDE6;
+  --c25: #FFF3A8;
+  --c50: #FFE073;
+  --c75: #FFC6A0;
+  --c100: #F6A5C0;
+
+  --color-paper: #FFFDE6;
+  --color-paper-2: #FFF5C0;
+  --color-surface: #FFFEF9;
+  --color-ink: #3B231E;
+  --color-ink-2: #57362E;
+  --color-muted: #785046;
+  --color-rule: #E4D7C5;
+  --color-rule-strong: #3B231E;
+
+  --grad-right: linear-gradient(180deg, #FFE073 0%, #FFC6A0 50%, #F6A5C0 100%);
+  --right-top-ink: #3B231E;
+  --right-top-muted: #663E35;
+  --right-top-line: rgba(59, 35, 30, 0.2);
+  --right-bot-ink: #3B231E;
+  --right-bot-bright: #24120E;
+  --right-bot-muted: #5E3440;
+  --right-bot-accent: #3B231E;
+  --right-bot-line: rgba(59, 35, 30, 0.22);
+  --right-bot-track: rgba(59, 35, 30, 0.14);
+
+  --color-accent: #3B231E;
+  --color-accent-2: #24120E;
+  --color-accent-ink: #FFFDE6;
+  --color-focus: #785046;
+  --color-scrim: #24120E77;
+}
+
+/* ==================== Theme 3: First Light (Oil DB) ==================== */
+[data-theme="firstlight"] {
+  --c0: #4B5E9C;
+  --c25: #A58CB8;
+  --c50: #F2A7A0;
+  --c75: #F9BE9F;
+  --c100: #FFD3A5;
+
+  --color-paper: #FFF6EE;
+  --color-paper-2: #FDE9D8;
+  --color-surface: #FFFBF7;
+  --color-ink: #2C3866;
+  --color-ink-2: #414D7A;
+  --color-muted: #5C5880;
+  --color-rule: #DFD2CC;
+  --color-rule-strong: #4B5E9C;
+
+  --grad-right: linear-gradient(180deg, #4B5E9C 0%, #7573AA 28%, #A58CB8 52%, #F2A7A0 74%, #FFD3A5 100%);
+  --right-top-ink: #FDFBFF;
+  --right-top-muted: #E3DCF0;
+  --right-top-line: rgba(253, 251, 255, 0.24);
+  --right-bot-ink: #2C3866;
+  --right-bot-bright: #1E274D;
+  --right-bot-muted: #4A446E;
+  --right-bot-accent: #4B5E9C;
+  --right-bot-line: rgba(44, 56, 102, 0.22);
+  --right-bot-track: rgba(44, 56, 102, 0.15);
+
+  --color-accent: #4B5E9C;
+  --color-accent-2: #394A82;
+  --color-accent-ink: #FFF6EE;
+  --color-focus: #A58CB8;
+  --color-scrim: #1D254580;
+}
+
+/* ==================== Theme 4: Teal Twilight (Saved Recipes / Optional) ==================== */
+[data-theme="teal"] {
+  --c0: #E6F0ED;
+  --c25: #B2D0C9;
+  --c50: #72A69D;
+  --c75: #3D7774;
+  --c100: #234B50;
+
+  --color-paper: #E6F0ED;
+  --color-paper-2: #D5E5E1;
+  --color-surface: #F7FBFA;
+  --color-ink: #234B50;
+  --color-ink-2: #2E5B5E;
+  --color-muted: #3D7774;
+  --color-rule: #BFD5D0;
+  --color-rule-strong: #234B50;
+
+  --grad-right: linear-gradient(180deg, #B2D0C9 0%, #72A69D 38%, #3D7774 70%, #234B50 100%);
+  --right-top-ink: #18363A;
+  --right-top-muted: #234B50;
+  --right-top-line: rgba(24, 54, 58, 0.2);
+  --right-bot-ink: #E6F0ED;
+  --right-bot-bright: #F7FBFA;
+  --right-bot-muted: #C2DDD7;
+  --right-bot-accent: #E6F0ED;
+  --right-bot-line: rgba(230, 240, 237, 0.26);
+  --right-bot-track: rgba(230, 240, 237, 0.18);
+
+  --color-accent: #234B50;
+  --color-accent-2: #18363A;
+  --color-accent-ink: #E6F0ED;
+  --color-focus: #3D7774;
+  --color-scrim: #12292C80;
+}
