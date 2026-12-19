@@ -99,6 +99,7 @@
       unsaturated: '불포화지방산',
       copySummary: '요약 복사',
       newRecipe: '초기화',
+      closeSheet: '닫기',
       cosName: '화장품 이름',
       cosType: '화장품 유형',
       typeSkin: '스킨',
@@ -186,6 +187,7 @@
       unsaturated: 'Unsaturated',
       copySummary: 'Copy Summary',
       newRecipe: 'Reset',
+      closeSheet: 'Close',
       cosName: 'Cosmetic Name',
       cosType: 'Cosmetic Type',
       typeSkin: 'Toner',
@@ -1294,7 +1296,11 @@
     document.getElementById('newUserOilBtn').addEventListener('click', () => openOilEditorModal(null));
     document.getElementById('oilTableBody').addEventListener('click', (e) => {
       const row = e.target.closest('[data-select-oil]');
-      if (row) { state.selectedOilId = Number(row.dataset.selectOil); renderOilTable(); }
+      if (row) {
+        state.selectedOilId = Number(row.dataset.selectOil);
+        renderOilTable();
+        if (mobileSheetCtrl) mobileSheetCtrl.expandOnSelect();
+      }
     });
     document.getElementById('oilDetailActions').addEventListener('click', async (e) => {
       const ed = e.target.closest('[data-edit-oil]');
@@ -1320,7 +1326,11 @@
     });
     document.getElementById('recipeListWrap').addEventListener('click', (e) => {
       const item = e.target.closest('[data-select-recipe]');
-      if (item) { state.selectedRecipeId = item.dataset.selectRecipe; renderRecipeList(); }
+      if (item) {
+        state.selectedRecipeId = item.dataset.selectRecipe;
+        renderRecipeList();
+        if (mobileSheetCtrl) mobileSheetCtrl.expandOnSelect();
+      }
     });
     document.getElementById('recipeInspectorActions').addEventListener('click', async (e) => {
       const load = e.target.closest('[data-load-recipe]');
@@ -1373,12 +1383,171 @@
     });
   }
 
+  // ---------- Mobile DraggableScrollableSheet Controller ----------
+  let mobileSheetCtrl = null;
+
+  function initMobileBottomSheet() {
+    const sheet = document.getElementById('rightSheet');
+    const handle = document.getElementById('sheetHandle');
+    const scrim = document.getElementById('sheetScrim');
+    if (!sheet || !handle || !scrim) return null;
+
+    const mq = window.matchMedia('(max-width: 62rem)');
+    const PEEK_VISIBLE_PX = 122;
+    let sheetState = 'peek'; // 'peek' | 'full'
+    let currentY = 0;
+    let dragging = false;
+    let startY = 0;
+    let startTranslate = 0;
+    let lastY = 0;
+    let lastTime = 0;
+    let velocity = 0;
+    let moved = false;
+
+    const getSnapOffsets = () => {
+      const h = sheet.offsetHeight || window.innerHeight * 0.86;
+      const peek = Math.max(0, h - PEEK_VISIBLE_PX);
+      return { peek, full: 0 };
+    };
+
+    const applyY = (y) => {
+      currentY = y;
+      sheet.style.transform = `translateY(${y}px)`;
+    };
+
+    const snapTo = (targetState) => {
+      if (!mq.matches) {
+        sheet.style.transform = '';
+        sheet.removeAttribute('data-sheet-state');
+        scrim.classList.remove('visible');
+        return;
+      }
+      sheetState = targetState === 'full' ? 'full' : 'peek';
+      const snaps = getSnapOffsets();
+      sheet.classList.remove('is-dragging');
+      sheet.setAttribute('data-sheet-state', sheetState);
+      applyY(snaps[sheetState]);
+      scrim.classList.toggle('visible', sheetState === 'full');
+    };
+
+    const onStart = (clientY, allowFromBody) => {
+      if (!mq.matches) return;
+      if (allowFromBody) {
+        const activeView = sheet.querySelector('.right-view.active');
+        if (sheetState !== 'peek' && activeView && activeView.scrollTop > 2) return;
+      }
+      dragging = true;
+      moved = false;
+      startY = clientY;
+      lastY = clientY;
+      lastTime = performance.now();
+      velocity = 0;
+      startTranslate = currentY;
+      sheet.classList.add('is-dragging');
+    };
+
+    const onMove = (clientY, ev) => {
+      if (!dragging) return;
+      const delta = clientY - startY;
+      if (Math.abs(delta) > 5) moved = true;
+
+      if (ev && ev.cancelable && moved) {
+        if (sheetState === 'peek' || delta > 0) ev.preventDefault();
+      }
+
+      const snaps = getSnapOffsets();
+      const nextY = Math.max(0, Math.min(snaps.peek, startTranslate + delta));
+      const now = performance.now();
+      const dt = now - lastTime;
+      if (dt > 0) velocity = (clientY - lastY) / dt;
+      lastY = clientY;
+      lastTime = now;
+      applyY(nextY);
+    };
+
+    const onEnd = () => {
+      if (!dragging) return;
+      dragging = false;
+      sheet.classList.remove('is-dragging');
+      if (!moved) return;
+
+      const snaps = getSnapOffsets();
+      if (velocity < -0.35) {
+        snapTo('full');
+        return;
+      }
+      if (velocity > 0.35) {
+        snapTo('peek');
+        return;
+      }
+
+      snapTo(currentY < snaps.peek * 0.5 ? 'full' : 'peek');
+    };
+
+    handle.addEventListener('pointerdown', (e) => {
+      handle.setPointerCapture(e.pointerId);
+      onStart(e.clientY, false);
+    });
+    handle.addEventListener('pointermove', (e) => onMove(e.clientY, e));
+    handle.addEventListener('pointerup', onEnd);
+    handle.addEventListener('pointercancel', onEnd);
+
+    sheet.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.target.closest('#sheetHandle') || e.target.closest('button')) return;
+        onStart(e.touches[0].clientY, true);
+      },
+      { passive: true }
+    );
+    sheet.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!dragging) return;
+        onMove(e.touches[0].clientY, e);
+      },
+      { passive: false }
+    );
+    sheet.addEventListener('touchend', onEnd);
+    sheet.addEventListener('touchcancel', onEnd);
+
+    handle.addEventListener('click', () => {
+      if (moved) return;
+      snapTo(sheetState === 'peek' ? 'full' : 'peek');
+    });
+    handle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        snapTo(sheetState === 'peek' ? 'full' : 'peek');
+      }
+    });
+
+    sheet.addEventListener('click', (e) => {
+      if (e.target.closest('[data-sheet-close]')) {
+        snapTo('peek');
+      }
+    });
+
+    scrim.addEventListener('click', () => snapTo('peek'));
+
+    window.addEventListener('resize', () => snapTo(sheetState));
+    snapTo('peek');
+
+    return {
+      snapTo,
+      expandOnSelect: () => {
+        if (mq.matches && sheetState === 'peek') snapTo('full');
+      },
+    };
+  }
+
   async function init() {
     const prefs = Data.getPrefs();
     state.lang = prefs.lang || 'ko';
     state.themePref = prefs.themePref || 'auto';
     await reloadData();
     bindEvents();
+    mobileSheetCtrl = initMobileBottomSheet();
     applyTheme();
     applyI18n();
   }

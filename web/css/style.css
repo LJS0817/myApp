@@ -1052,20 +1052,119 @@
   font-weight: 600;
 }
 
-/* ---------- Responsive ---------- */
+/* Mobile-only Draggable Bottom Sheet Elements (hidden on desktop) */
+.sheet-scrim,
+.sheet-handle-bar,
+.sheet-close-btn {
+  display: none;
+}
+
+/* ---------- Responsive (Mobile DraggableScrollableSheet) ---------- */
 @media (max-width: 62rem) {
   .app-shell {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
+    height: 100dvh;
+    overflow: hidden;
     grid-template-columns: 1fr;
   }
+
   .shell-left {
-    padding: 0 var(--space-md);
+    height: 100dvh;
+    padding: 0 var(--space-md) 126px;
   }
+
+  .left-topbar {
+    gap: var(--space-xs);
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .sheet-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 240;
+    background: var(--color-scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+
+  .sheet-scrim.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   .pane-right {
-    padding: var(--space-lg) var(--space-md);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 86dvh;
+    z-index: 250;
+    border-radius: 20px 20px 0 0;
+    padding: 0 var(--space-md) var(--space-lg);
+    overflow: hidden;
+    box-shadow: 0 -10px 32px var(--color-scrim);
+    will-change: transform;
+    transition: transform 280ms var(--ease-out);
   }
+
+  .pane-right.is-dragging {
+    transition: none;
+  }
+
+  .sheet-handle-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    flex-shrink: 0;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .sheet-handle-bar:active {
+    cursor: grabbing;
+  }
+
+  .sheet-handle-pill {
+    width: 44px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--right-top-ink);
+    opacity: 0.35;
+  }
+
+  .pane-right .right-view.active {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: var(--space-md);
+  }
+
+  .pane-right[data-sheet-state="peek"] .right-view.active {
+    overflow-y: hidden;
+  }
+
+  .sheet-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .spec-kicker {
+    margin-top: var(--space-xs);
+  }
+
+  .spec-title {
+    margin: 2px 0 var(--space-sm);
+    font-size: 18px;
+  }
+
   .fat-split-grid,
   .param-grid,
   .param-grid-4 {
