@@ -1,3 +1,37 @@
+<?php
+/**
+ * ISMA STUDIO — Main Entry Point (PHP)
+ *
+ * [AI AGENT NOTES]
+ * - 다른 사이트(WordPress 등)의 Header / Content / Footer 구조 안에서 Content 영역으로
+ *   임베드할 경우, 아래 <div class="isma-embed-wrap">...</div> 블록과 <link>/<script> 및
+ *   window.ISMA_SERVER_CONFIG 스크립트만 페이지 템플릿의 Content 위치에 포함하면 됩니다.
+ * - DB 연결 정보(wp-config.php), 테이블명, 사용자 인증은 db-config.php에서 일괄 관리합니다.
+ */
+declare(strict_types=1);
+
+$ismaUser = [
+    'userId'      => 0,
+    'displayName' => 'Guest',
+    'isLoggedIn'  => false,
+];
+$ismaWpLoaded = false;
+
+if (is_file(__DIR__ . '/db-config.php')) {
+    require_once __DIR__ . '/db-config.php';
+    if (function_exists('isma_get_current_user')) {
+        $ismaUser = isma_get_current_user();
+    }
+    $ismaWpLoaded = !empty($wpConfigLoaded);
+}
+
+$ismaServerConfig = [
+    'mode'           => 'api',
+    'apiBaseUrl'     => './api.php',
+    'wpConfigLoaded' => $ismaWpLoaded,
+    'user'           => $ismaUser,
+];
+?>
 <!DOCTYPE html>
 <html lang="ko" data-theme="sorrento">
 
@@ -6,16 +40,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISMA STUDIO: 비누와 화장품 포뮬레이션 계산기</title>
   <meta name="description" content="비누 비누화값(NaOH, KOH), 지방산 조성, 화장품 층별 배합 비율을 단계별로 계산하고 오일과 레시피를 관리하는 포뮬레이션 스튜디오입니다." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
+  <meta name="theme-color" content="#0D4C92" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ISMA STUDIO" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css" />
+  <script>
+    window.ISMA_SERVER_CONFIG = <?= json_encode($ismaServerConfig, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  </script>
 </head>
 
 <body>
-  <div class="app-shell">
+  <div class="isma-embed-wrap">
+    <div class="isma-app-frame">
+      <!-- App Window Frame Bar (Desktop Embed Chrome) -->
+      <div class="app-window-bar" aria-hidden="true">
+        <div class="win-dots">
+          <span class="win-dot win-dot-red"></span>
+          <span class="win-dot win-dot-yellow"></span>
+          <span class="win-dot win-dot-green"></span>
+        </div>
+        <div class="win-title">
+          <span class="win-title-root">ISMA Studio</span>
+          <span class="win-title-sep">/</span>
+          <span class="win-title-cur" id="winFrameTabTitle">비누 계산기</span>
+        </div>
+        <div class="win-meta mono" id="winFrameMeta">74 Oils</div>
+      </div>
+
+      <div class="app-shell">
     <!-- ==================== LEFT 62% WORKSPACE ==================== -->
     <div class="shell-left">
       <header class="left-topbar">
@@ -35,6 +94,7 @@
         </nav>
 
         <div class="topbar-right">
+          <button class="btn-ghost btn-sm" id="openShortcutBtn" type="button" data-i18n="navShortcut">바로가기</button>
           <button class="btn-ghost btn-sm" id="openSettingsBtn" type="button" data-i18n="navSettings">설정</button>
         </div>
       </header>
@@ -334,13 +394,17 @@
       <!-- ---------- LEFT VIEW 4: SAVED RECIPES ---------- -->
       <section class="left-view left-view-list" id="left-recipes">
         <div class="list-toolbar">
-          <input type="search" id="recipeSearchInput" class="input input-box" style="width:240px;"
-            placeholder="레시피 이름 또는 메모 검색" />
-          <div class="pill-group" id="recipeFilterGroup">
-            <button type="button" class="pill-btn active" data-value="all" data-i18n="filterAll">전체</button>
-            <button type="button" class="pill-btn" data-value="soap" data-i18n="navSoap">비누</button>
-            <button type="button" class="pill-btn" data-value="cosmetic" data-i18n="navCosmetic">화장품</button>
+          <div class="btn-group">
+            <input type="search" id="recipeSearchInput" class="input input-box" style="width:200px;"
+              placeholder="레시피 이름 또는 메모 검색" />
+            <div class="pill-group" id="recipeFilterGroup">
+              <button type="button" class="pill-btn active" data-value="all" data-i18n="filterAll">전체</button>
+              <button type="button" class="pill-btn" data-value="soap" data-i18n="navSoap">비누</button>
+              <button type="button" class="pill-btn" data-value="cosmetic" data-i18n="navCosmetic">화장품</button>
+            </div>
           </div>
+          <button type="button" class="btn-secondary btn-sm" id="flutterImportQuickBtn"
+            data-i18n="flutterImportBtn">Flutter 불러오기</button>
         </div>
         <div class="scroll-table-wrap" id="recipeListWrap"></div>
       </section>
@@ -583,6 +647,8 @@
       </div>
     </aside>
   </div>
+    </div>
+  </div>
 
   <!-- ==================== MODAL: PICKER (OIL / EMULSIFIER) ==================== -->
   <div class="modal-backdrop hidden" id="pickerModal" role="dialog" aria-modal="true">
@@ -618,6 +684,11 @@
       </div>
       <div class="modal-body">
         <div class="settings-group">
+          <span class="field-label" data-i18n="serverStatusLabel">연결 및 사용자 상태</span>
+          <div class="shortcut-note" id="serverStatusBadge">확인 중...</div>
+        </div>
+
+        <div class="settings-group">
           <span class="field-label" data-i18n="themeSetting">색 테마 설정</span>
           <div class="pill-group" id="themeModeGroup">
             <button type="button" class="pill-btn active" data-theme-pref="auto">탭별 자동 (비누1 / 화장품2 / 오일3)</button>
@@ -637,7 +708,18 @@
         </div>
 
         <div class="settings-group">
-          <span class="field-label" data-i18n="dataSetting">데이터 백업 및 복원 (로컬 모드)</span>
+          <span class="field-label" data-i18n="flutterImportTitle">기존 Flutter 앱 데이터 불러오기</span>
+          <div class="btn-group">
+            <button type="button" class="btn-primary btn-sm" id="flutterImportFilesBtn" data-i18n="flutterImportFiles">파일 선택 (.txt / .csv)</button>
+            <button type="button" class="btn-secondary btn-sm" id="flutterImportFolderBtn" data-i18n="flutterImportFolder">폴더 전체 선택</button>
+          </div>
+          <p class="shortcut-note" data-i18n="flutterImportDesc">Flutter 앱의 UserData_Recipe, UserData_Beauty, UserData_Oil 파일 또는 폴더를 선택하면 비누/화장품 레시피와 사용자 오일을 한 번에 서버로 가져옵니다.</p>
+          <input type="file" id="flutterImportFilesInput" multiple accept=".txt,.csv" class="hidden" />
+          <input type="file" id="flutterImportFolderInput" webkitdirectory multiple class="hidden" />
+        </div>
+
+        <div class="settings-group">
+          <span class="field-label" data-i18n="dataSetting">JSON 데이터 백업 및 복원</span>
           <div class="btn-group">
             <button type="button" class="btn-secondary btn-sm" id="exportDataBtn" data-i18n="exportJson">데이터 백업</button>
             <button type="button" class="btn-secondary btn-sm" id="importDataBtn" data-i18n="importJson">데이터 복원</button>
@@ -648,12 +730,44 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: SHORTCUT (MAC / WIN / IOS / ANDROID) ==================== -->
+  <div class="modal-backdrop hidden" id="shortcutModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="shortcutTitle">바탕화면 바로가기 만들기</h2>
+        <button type="button" class="icon-close" data-close-modal="shortcutModal" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-group">
+          <span class="field-label" data-i18n="shortcutCurrentUrl">현재 연결 주소</span>
+          <div class="shortcut-url-row">
+            <input type="text" id="shortcutUrlInput" class="input input-box mono" readonly />
+            <button type="button" class="btn-secondary btn-sm" id="copyShortcutUrlBtn" data-i18n="copyUrl">주소 복사</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <span class="field-label" id="shortcutDetectedLabel">기기 선택</span>
+          <div class="pill-group" id="shortcutPlatformGroup">
+            <button type="button" class="pill-btn" data-platform="mac">macOS</button>
+            <button type="button" class="pill-btn" data-platform="win">Windows</button>
+            <button type="button" class="pill-btn" data-platform="ios">iPhone / iPad</button>
+            <button type="button" class="pill-btn" data-platform="android">Android</button>
+          </div>
+        </div>
+
+        <div class="shortcut-panel" id="shortcutPlatformBody"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts -->
   <script src="./js/default-data.js"></script>
   <script src="./js/calculator.js"></script>
+  <script src="./js/flutter-importer.js"></script>
   <script src="./js/data-service.js"></script>
   <script src="./js/app.js"></script>
 </body>

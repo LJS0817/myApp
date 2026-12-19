@@ -1,0 +1,18 @@
+{
+  "name": "ISMA STUDIO — 비누·화장품 계산기",
+  "short_name": "ISMA STUDIO",
+  "description": "비누 비누화값(NaOH, KOH), 지방산 조성, 화장품 층별 배합 비율 계산기",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFBE8",
+  "theme_color": "#0D4C92",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

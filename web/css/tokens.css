@@ -18,17 +18,18 @@
   --text-3xl: 2.5rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
+  --dur-micro: 180ms;
+  --dur-short: 260ms;
+  --dur-smooth: 320ms;
 
   --z-base: 1;
   --z-sticky-nav: 300;
   --z-modal: 400;
   --z-toast: 500;
 
-  --font-display: "Albert Sans", "IBM Plex Sans KR", "Noto Sans KR", ui-sans-serif, sans-serif;
-  --font-body: "IBM Plex Sans KR", "Noto Sans KR", ui-sans-serif, sans-serif;
-  --font-outlier: "DM Mono", ui-monospace, monospace;
+  --font-display: "Noto Sans KR", sans-serif;
+  --font-body: "Noto Sans KR", sans-serif;
+  --font-outlier: "Noto Sans KR", sans-serif;
 
   --radius-card: 2px;
   --radius-input: 2px;

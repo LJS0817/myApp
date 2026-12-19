@@ -59,7 +59,11 @@
       navCosmetic: '화장품',
       navOils: '오일',
       navRecipes: '레시피',
+      navShortcut: '바로가기',
       navSettings: '설정',
+      shortcutTitle: '바탕화면 바로가기 만들기',
+      shortcutCurrentUrl: '현재 연결 주소',
+      copyUrl: '주소 복사',
       recipeName: '레시피 이름',
       soapType: '비누 유형',
       typeCP: '고형비누 (C.P.)',
@@ -136,9 +140,15 @@
       colSat: '포화',
       colUnsat: '불포화',
       settingsTitle: '설정',
+      serverStatusLabel: '연결 및 사용자 상태',
       themeSetting: '색 테마 설정',
       langSetting: '언어 (Language)',
-      dataSetting: '데이터 백업 및 복원 (로컬 모드)',
+      flutterImportBtn: 'Flutter 불러오기',
+      flutterImportTitle: '기존 Flutter 앱 데이터 불러오기',
+      flutterImportFiles: '파일 선택 (.txt / .csv)',
+      flutterImportFolder: '폴더 전체 선택',
+      flutterImportDesc: 'Flutter 앱의 UserData_Recipe, UserData_Beauty, UserData_Oil 파일 또는 폴더를 선택하면 비누/화장품 레시피와 사용자 오일을 한 번에 서버로 가져옵니다.',
+      dataSetting: 'JSON 데이터 백업 및 복원',
       exportJson: '데이터 백업',
       importJson: '데이터 복원',
     },
@@ -147,7 +157,11 @@
       navCosmetic: 'Cosmetic',
       navOils: 'Oils',
       navRecipes: 'Recipes',
+      navShortcut: 'Shortcut',
       navSettings: 'Settings',
+      shortcutTitle: 'Add Desktop / Home Shortcut',
+      shortcutCurrentUrl: 'Current URL',
+      copyUrl: 'Copy URL',
       recipeName: 'Recipe Name',
       soapType: 'Soap Process',
       typeCP: 'Cold Process (C.P.)',
@@ -224,9 +238,15 @@
       colSat: 'Sat',
       colUnsat: 'Unsat',
       settingsTitle: 'Settings',
+      serverStatusLabel: 'Connection & User Status',
       themeSetting: 'Color Theme',
       langSetting: 'Language',
-      dataSetting: 'Local Data Backup and Restore',
+      flutterImportBtn: 'Import Flutter',
+      flutterImportTitle: 'Import Legacy Flutter App Data',
+      flutterImportFiles: 'Select Files (.txt / .csv)',
+      flutterImportFolder: 'Select Folder',
+      flutterImportDesc: 'Select UserData_Recipe, UserData_Beauty, or UserData_Oil files/folders from the legacy Flutter app to import them directly into the server DB.',
+      dataSetting: 'JSON Data Backup and Restore',
       exportJson: 'Export Backup',
       importJson: 'Import Backup',
     },
@@ -362,6 +382,8 @@
     state.emulsifiers = await Data.getEmulsifiers();
     state.recipes = await Data.getRecipes();
     document.getElementById('navRecipeCount').textContent = state.recipes.length;
+    const winMeta = document.getElementById('winFrameMeta');
+    if (winMeta) winMeta.textContent = `${state.oils.length} Oils · ${state.recipes.length} Recipes`;
     if (!state.oilsById.has(state.selectedOilId) && state.oils.length) {
       state.selectedOilId = state.oils[0].id;
     }
@@ -856,7 +878,7 @@
 
   // ---------- SAVED RECIPES SPLIT VIEW ----------
   function renderRecipeInspector() {
-    const r = state.recipes.find((x) => x.id === state.selectedRecipeId);
+    const r = state.recipes.find((x) => String(x.id) === String(state.selectedRecipeId));
     const body = document.getElementById('recipeInspectorBody');
     const actions = document.getElementById('recipeInspectorActions');
 
@@ -929,7 +951,7 @@
         ? `<div class="empty-list">${state.lang === 'en' ? 'No saved recipes.' : '저장된 레시피가 없습니다.'}</div>`
         : filtered
             .map((r) => {
-              const sel = r.id === state.selectedRecipeId ? 'selected' : '';
+              const sel = String(r.id) === String(state.selectedRecipeId) ? 'selected' : '';
               const pill = r.category === 'soap' ? TYPE_PILLS[r.soapType] : TYPE_PILLS[r.cosmeticType];
               return `
                 <div class="recipe-list-item ${sel}" data-select-recipe="${esc(r.id)}">
@@ -1030,6 +1052,14 @@
       document.getElementById(`right-${name}`).classList.toggle('active', name === tab);
     });
     applyTheme();
+    const winTitle = document.getElementById('winFrameTabTitle');
+    if (winTitle) {
+      const names = {
+        ko: { soap: '비누 계산기', cosmetic: '화장품 계산기', oils: '오일 DB', recipes: '저장된 레시피' },
+        en: { soap: 'Soap Calculator', cosmetic: 'Cosmetic Calculator', oils: 'Oil DB', recipes: 'Saved Recipes' },
+      };
+      winTitle.textContent = (names[state.lang] && names[state.lang][tab]) || tab;
+    }
     if (tab === 'oils') renderOilTable();
     if (tab === 'recipes') renderRecipeList();
   }
@@ -1052,7 +1082,10 @@
   // ---------- EVENT BINDINGS ----------
   function bindEvents() {
     document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-    document.getElementById('openSettingsBtn').addEventListener('click', () => openModal('settingsModal'));
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      renderServerStatus();
+      openModal('settingsModal');
+    });
 
     document.addEventListener('click', (e) => {
       const closeBtn = e.target.closest('[data-close-modal]');
@@ -1335,7 +1368,7 @@
     document.getElementById('recipeInspectorActions').addEventListener('click', async (e) => {
       const load = e.target.closest('[data-load-recipe]');
       if (load) {
-        const r = state.recipes.find((x) => x.id === load.dataset.loadRecipe);
+        const r = state.recipes.find((x) => String(x.id) === String(load.dataset.loadRecipe));
         if (!r) return;
         const clone = JSON.parse(JSON.stringify(r));
         if (clone.category === 'soap') { state.soap = clone; state.soapStep = 0; renderSoapAll(); switchTab('soap'); }
@@ -1347,17 +1380,79 @@
       if (del && confirm(state.lang === 'en' ? 'Delete this recipe?' : '이 레시피를 삭제하시겠습니까?')) {
         const id = del.dataset.deleteRecipe;
         await Data.deleteRecipe(id);
-        if (state.soap.id === id) state.soap.id = null;
-        if (state.cosmetic.id === id) state.cosmetic.id = null;
+        if (String(state.soap.id) === String(id)) state.soap.id = null;
+        if (String(state.cosmetic.id) === String(id)) state.cosmetic.id = null;
         await reloadData();
         renderRecipeList();
         showToast(state.lang === 'en' ? 'Deleted.' : '삭제되었습니다.');
       }
     });
 
+    // Legacy Flutter 1-Click Data Import
+    const handleFlutterImportFiles = async (fileList, inputEl) => {
+      if (!fileList || fileList.length === 0) return;
+      if (!window.IsmaFlutterImporter) {
+        showToast(state.lang === 'en' ? 'Importer module not loaded.' : 'Flutter 파서 모듈을 불러오지 못했습니다.');
+        return;
+      }
+      try {
+        const parsed = await window.IsmaFlutterImporter.parseFlutterFiles(fileList);
+        const totalFound = parsed.oils.length + parsed.recipes.length;
+        if (totalFound === 0) {
+          showToast(
+            state.lang === 'en'
+              ? 'No valid Flutter recipe or oil files found.'
+              : '유효한 Flutter 레시피/오일 파일을 찾지 못했습니다.'
+          );
+          return;
+        }
+        await Data.importFlutterData({ oils: parsed.oils, recipes: parsed.recipes });
+        await reloadData();
+        renderOilTable();
+        renderSoapAll();
+        renderCosAll();
+        renderRecipeList();
+        renderServerStatus();
+        const st = parsed.stats;
+        showToast(
+          state.lang === 'en'
+            ? `Imported: ${st.soap} soap, ${st.cosmetic} cosmetic, ${st.oils} oils.`
+            : `Flutter 불러오기 완료: 비누 ${st.soap}개, 화장품 ${st.cosmetic}개, 오일 ${st.oils}개`
+        );
+      } catch (err) {
+        console.error('Flutter import error:', err);
+        alert(state.lang === 'en' ? 'Failed to import Flutter data.' : 'Flutter 데이터 불러오기에 실패했습니다.');
+      } finally {
+        if (inputEl) inputEl.value = '';
+      }
+    };
+
+    const flutterQuickBtn = document.getElementById('flutterImportQuickBtn');
+    const flutterFilesBtn = document.getElementById('flutterImportFilesBtn');
+    const flutterFolderBtn = document.getElementById('flutterImportFolderBtn');
+    const flutterFilesInput = document.getElementById('flutterImportFilesInput');
+    const flutterFolderInput = document.getElementById('flutterImportFolderInput');
+
+    if (flutterQuickBtn && flutterFilesInput) {
+      flutterQuickBtn.addEventListener('click', () => flutterFilesInput.click());
+    }
+    if (flutterFilesBtn && flutterFilesInput) {
+      flutterFilesBtn.addEventListener('click', () => flutterFilesInput.click());
+    }
+    if (flutterFolderBtn && flutterFolderInput) {
+      flutterFolderBtn.addEventListener('click', () => flutterFolderInput.click());
+    }
+    if (flutterFilesInput) {
+      flutterFilesInput.addEventListener('change', (e) => handleFlutterImportFiles(e.target.files, e.target));
+    }
+    if (flutterFolderInput) {
+      flutterFolderInput.addEventListener('change', (e) => handleFlutterImportFiles(e.target.files, e.target));
+    }
+
     // Backup / Restore
-    document.getElementById('exportDataBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(Data.exportAllLocalData(), null, 2)], { type: 'application/json' });
+    document.getElementById('exportDataBtn').addEventListener('click', async () => {
+      const payload = await Data.exportAllData();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1370,7 +1465,7 @@
       const file = e.target.files[0];
       if (!file) return;
       try {
-        Data.importAllLocalData(JSON.parse(await file.text()));
+        await Data.importAllData(JSON.parse(await file.text()));
         await reloadData();
         renderOilTable();
         renderRecipeList();
@@ -1541,13 +1636,163 @@
     };
   }
 
+  // ---------- Desktop & Mobile Shortcut Controller (1-Click PWA First) ----------
+  let deferredInstallPrompt = null;
+  let selectedShortcutPlatform = 'mac';
+
+  function detectPlatform() {
+    const ua = navigator.userAgent || '';
+    const platform = navigator.platform || '';
+    if (/iPhone|iPad|iPod/i.test(ua) || (platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Android/i.test(ua)) return 'android';
+    if (/Win/i.test(platform) || /Windows/i.test(ua)) return 'win';
+    return 'mac';
+  }
+
+  async function triggerOneClickInstall() {
+    if (!deferredInstallPrompt) return false;
+    const isEn = state.lang === 'en';
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (choice && choice.outcome === 'accepted') {
+      showToast(isEn ? 'Shortcut added.' : '바탕화면/홈 화면 바로가기가 추가되었습니다.');
+    }
+    return true;
+  }
+
+  function renderShortcutPlatform(platformKey) {
+    selectedShortcutPlatform = platformKey;
+    const isEn = state.lang === 'en';
+    document.getElementById('shortcutUrlInput').value = window.location.href;
+
+    document.querySelectorAll('#shortcutPlatformGroup .pill-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.platform === platformKey);
+    });
+
+    const body = document.getElementById('shortcutPlatformBody');
+    const isLocalFile = location.protocol === 'file:';
+
+    if (platformKey === 'mac') {
+      body.innerHTML = `
+        <ol class="shortcut-steps">
+          <li>${isEn ? '<strong>Chrome / Edge (HTTPS):</strong> Click the <strong>Install</strong> icon on the right side of the address bar, or use Menu → Save and Share → Create Shortcut.' : '<strong>Chrome / Edge (HTTPS 배포 시):</strong> 상단 바로가기 버튼 원클릭 또는 주소창 우측 <strong>설치 아이콘</strong>으로 바로 추가됩니다.'}</li>
+          <li>${isEn ? '<strong>Safari:</strong> Click top menu <strong>File → Add to Dock</strong>.' : '<strong>Safari:</strong> 상단 메뉴 <strong>파일 → Dock에 추가</strong>를 선택하세요.'}</li>
+        </ol>
+        <p class="shortcut-note">${
+          isLocalFile
+            ? isEn
+              ? 'One-click install requires HTTPS (or localhost). It will activate automatically once deployed.'
+              : '현재 file:// 로컬 실행 중입니다. 실제 서버(HTTPS)에 올리면 Chrome/Edge에서 원클릭 추가가 자동 활성화됩니다.'
+            : isEn
+              ? 'If already installed, open it directly from Applications or Dock.'
+              : '이미 설치되어 있거나 Safari/Firefox인 경우 위 브라우저 메뉴를 이용해 주세요.'
+        }</p>`;
+    } else if (platformKey === 'win') {
+      body.innerHTML = `
+        <ol class="shortcut-steps">
+          <li>${isEn ? '<strong>Chrome / Edge (HTTPS):</strong> Click the <strong>Install</strong> icon in the address bar, or Menu (⋮) → Save and share → <strong>Create shortcut</strong>.' : '<strong>Chrome / Edge (HTTPS 배포 시):</strong> 상단 바로가기 버튼 원클릭 또는 메뉴(⋮) → 저장 및 공유 → <strong>바로가기 만들기</strong>를 선택하세요.'}</li>
+          <li>${isEn ? 'Check <strong>Open as window</strong> for an app-like experience on your Desktop.' : '<strong>창으로 열기</strong>를 체크하면 바탕화면에서 독립 앱처럼 바로 실행됩니다.'}</li>
+        </ol>
+        <p class="shortcut-note">${
+          isLocalFile
+            ? isEn
+              ? 'One-click install activates automatically when served over HTTPS.'
+              : '현재 file:// 로컬 실행 중입니다. HTTPS 서버에 배포하면 원클릭 설치 팝업이 바로 뜹니다.'
+            : ''
+        }</p>`;
+    } else if (platformKey === 'android') {
+      body.innerHTML = `
+        <ol class="shortcut-steps">
+          <li>${isEn ? 'In Chrome or Samsung Internet, tap the <strong>⋮ (Menu)</strong> button at the top right.' : 'Chrome 또는 삼성 인터넷 우측 상단 <strong>⋮ (메뉴)</strong> 버튼을 누르세요.'}</li>
+          <li>${isEn ? 'Tap <strong>Add to Home screen</strong> (or <strong>Install app</strong>) and confirm.' : '<strong>홈 화면에 추가</strong>(또는 <strong>앱 설치</strong>)를 선택해 추가하세요.'}</li>
+        </ol>
+        <p class="shortcut-note">${
+          isEn
+            ? 'On HTTPS in Chrome/Samsung Internet, clicking the Shortcut button triggers 1-click install directly.'
+            : '안내: HTTPS 환경의 Chrome/삼성 인터넷에서는 바로가기 버튼 클릭 즉시 원클릭 추가 팝업이 뜹니다.'
+        }</p>`;
+    } else {
+      body.innerHTML = `
+        <ol class="shortcut-steps">
+          <li>${isEn ? 'Open this page in <strong>Safari</strong> on iPhone or iPad.' : '아이폰/아이패드의 <strong>Safari</strong>에서 현재 페이지를 여세요.'}</li>
+          <li>${isEn ? 'Tap the <strong>Share (□↑)</strong> button at the bottom bar.' : '하단 중앙의 <strong>공유 (□↑)</strong> 버튼을 누르세요.'}</li>
+          <li>${isEn ? 'Tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.' : '메뉴에서 <strong>홈 화면에 추가</strong>를 선택한 뒤 우측 상단 <strong>추가</strong>를 누르세요.'}</li>
+        </ol>
+        <p class="shortcut-note">${
+          isEn
+            ? 'iOS Safari does not support programmatic 1-click home screen shortcuts due to Apple platform policy.'
+            : '안내: iOS Safari 정책상 웹 버튼 원클릭 자동 추가는 지원되지 않으며, Safari 공유 메뉴로만 추가할 수 있습니다.'
+        }</p>`;
+    }
+  }
+
+  function initShortcuts() {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    document.getElementById('openShortcutBtn').addEventListener('click', async () => {
+      // 1-Click native install immediately when supported (HTTPS + Chrome/Edge/Android)
+      if (deferredInstallPrompt) {
+        await triggerOneClickInstall();
+        return;
+      }
+      const detected = detectPlatform();
+      const labels = { mac: 'macOS', win: 'Windows', ios: 'iPhone / iPad', android: 'Android' };
+      document.getElementById('shortcutDetectedLabel').textContent =
+        state.lang === 'en' ? `Device (Detected: ${labels[detected]})` : `기기 안내 (현재 감지: ${labels[detected]})`;
+      renderShortcutPlatform(detected);
+      openModal('shortcutModal');
+    });
+
+    document.getElementById('shortcutPlatformGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-platform]');
+      if (btn) renderShortcutPlatform(btn.dataset.platform);
+    });
+
+    document.getElementById('copyShortcutUrlBtn').addEventListener('click', () => {
+      navigator.clipboard
+        .writeText(window.location.href)
+        .then(() => showToast(state.lang === 'en' ? 'URL copied.' : '현재 주소가 복사되었습니다.'));
+    });
+  }
+
+  function renderServerStatus() {
+    const el = document.getElementById('serverStatusBadge');
+    if (!el || typeof Data.getStatus !== 'function') return;
+    const st = Data.getStatus();
+    const userName = (st.user && st.user.displayName) || 'Guest';
+    const isEn = state.lang === 'en';
+    if (st.mode === 'api' && st.isServerConnected) {
+      el.textContent = isEn
+        ? `Server DB Connected · User: ${userName} (ID: ${st.user.userId})`
+        : `서버 DB 연결됨 · 사용자: ${userName} (ID: ${st.user.userId})`;
+    } else if (st.fallbackReason === 'db_unavailable') {
+      el.textContent = isEn
+        ? `Local Fallback (wp-config.php / DB not configured yet) · User: ${userName}`
+        : `로컬 폴백 모드 (wp-config.php / DB 미연결) · 사용자: ${userName}`;
+    } else {
+      el.textContent = isEn
+        ? `Local Storage Mode · User: ${userName}`
+        : `로컬 저장소 모드 · 사용자: ${userName}`;
+    }
+  }
+
   async function init() {
     const prefs = Data.getPrefs();
     state.lang = prefs.lang || 'ko';
     state.themePref = prefs.themePref || 'auto';
     await reloadData();
     bindEvents();
+    initShortcuts();
     mobileSheetCtrl = initMobileBottomSheet();
+    renderServerStatus();
     applyTheme();
     applyI18n();
   }
